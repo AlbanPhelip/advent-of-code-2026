@@ -7,10 +7,9 @@ object Day01 extends AdventOfCode {
 
     val counts = input
       .groupBy(identity)
-      .map(x => (x._1.toLong, x._2.length))
-      .toArray
-      .sortBy(_._2)
-      .map(_._1)
+      .toSeq
+      .sortBy(_._2.length)
+      .map(_._1.toLong)
 
     val star1 = counts.takeRight(3).product
     val star2 = counts.take(3).product
