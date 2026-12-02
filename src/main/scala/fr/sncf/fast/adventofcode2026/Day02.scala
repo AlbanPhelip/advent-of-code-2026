@@ -30,7 +30,7 @@ object Day02 extends AdventOfCode {
 
     // Star 2
     val newInstructions = data.sortBy {
-      case 'r' => -6
+      case 'r' => -colors.length
       case x => -colors.indexOf(x)
     }
 
