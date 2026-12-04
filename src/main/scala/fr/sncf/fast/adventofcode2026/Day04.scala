@@ -8,8 +8,9 @@ object Day04 extends AdventOfCode {
 
   val data: Array[Array[Char]] = input.map(_.toCharArray)
 
-  private def areCharEquals(char1: Char, char2: Char): Boolean = {
-    char1 == char2 || char1 == '?' || char2 == '?'
+  private def areCharsAllEqual(chars: Array[Char]): Boolean = {
+    val distinctChars = chars.distinct
+    (distinctChars.length == 1) || (distinctChars.length == 2 && distinctChars.contains('?'))
   }
 
   private def findMiniumSequenceLength(barcode: Array[Char]): Int = {
@@ -18,17 +19,9 @@ object Day04 extends AdventOfCode {
     while (!sequenceFound && sequenceLength < barcode.length) {
       sequenceLength += 1
       val chunks = barcode.grouped(sequenceLength).toArray
-      sequenceFound = (0 until sequenceLength).map { i =>
-        chunks.map(x => Try(x(i)).getOrElse('?')).foldLeft((true, '?')) { case ((isEqual, lastChar), char) =>
-          val charToPass = (lastChar, char) match {
-            case ('?', c) => c
-            case (c, '?') => c
-            case ('?', '?') => '?'
-            case _ => lastChar
-          }
-          (isEqual && areCharEquals(lastChar, char), charToPass)
-        }._1
-      }.reduce(_ && _)
+      sequenceFound = (0 until sequenceLength)
+        .map(i => areCharsAllEqual(chunks.map(x => Try(x(i)).getOrElse('?'))))
+        .reduce(_ && _)
     }
     sequenceLength
   }
