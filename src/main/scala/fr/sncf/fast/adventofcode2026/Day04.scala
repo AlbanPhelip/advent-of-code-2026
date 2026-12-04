@@ -9,8 +9,7 @@ object Day04 extends AdventOfCode {
   val data: Array[Array[Char]] = input.map(_.toCharArray)
 
   private def areCharsAllEqual(chars: Array[Char]): Boolean = {
-    val distinctChars = chars.distinct
-    (distinctChars.length == 1) || (distinctChars.length == 2 && distinctChars.contains('?'))
+    chars.filter(_ != '?').distinct.length <= 1
   }
 
   private def findMiniumSequenceLength(barcode: Array[Char]): Int = {
