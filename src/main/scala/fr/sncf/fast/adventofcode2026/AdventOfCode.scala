@@ -6,7 +6,7 @@ trait AdventOfCode {
 
   def fileName: String
 
-  def execute(): (Long, Long)
+  def execute(): (Any, Any)
 
   val input: Array[String] = {
     val file = Source.fromFile(getClass.getResource(s"../../../../$fileName").getPath)
